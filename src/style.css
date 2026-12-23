@@ -1,0 +1,271 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("./atkinson-hyperlegible-mono.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --background: #121212;
+  --raised: #242424;
+  --line: #333;
+  --text: #ededed;
+  --muted: #a3a3a3;
+  --accent: #14e655;
+  --weak: #ff6b6b;
+  --average: #ffc145;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1rem/1.5 system-ui, sans-serif;
+  accent-color: var(--accent);
+}
+
+main {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vh, 5rem) 1.25rem 3rem;
+}
+
+h1 {
+  margin: 0 0 2rem;
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+fieldset,
+ul {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  list-style: none;
+}
+
+label {
+  cursor: pointer;
+}
+
+/* Random / Easy to read switch */
+.styles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-width: 0;
+  padding: 0.25rem;
+  border-radius: 0.5rem;
+  background: var(--raised);
+}
+
+.styles label {
+  padding: 0.375rem;
+  border-radius: 0.375rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.styles label:has(:checked) {
+  background: var(--background);
+  color: var(--text);
+}
+
+.styles label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+}
+
+.styles input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.size {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  row-gap: 0.5rem;
+}
+
+.size output {
+  color: var(--muted);
+}
+
+.size input {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin: 0;
+}
+
+.types,
+.extras {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+
+.types label,
+.extras label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+input[type="checkbox"] {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+}
+
+input[type="number"] {
+  width: 4rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #757575;
+  border-radius: 0.375rem;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  padding: 0.375rem 0.875rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--line);
+}
+
+.primary {
+  padding: 0.625rem;
+  background: var(--accent);
+  color: var(--background);
+  font-weight: 600;
+}
+
+.primary:hover {
+  background: #4bee7d;
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+section,
+.loading,
+[role="alert"] {
+  margin: 2.5rem 0 0;
+}
+
+.loading {
+  color: var(--muted);
+}
+
+.strength {
+  --level: var(--accent);
+  --filled: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  color: var(--level);
+}
+
+.strength[data-level="weak"] {
+  --level: var(--weak);
+  --filled: 33%;
+}
+
+.strength[data-level="average"] {
+  --level: var(--average);
+  --filled: 66%;
+}
+
+.meter {
+  flex: 1;
+  height: 0.1875rem;
+  border-radius: 1rem;
+  background: linear-gradient(var(--level) 0 0) 0 / var(--filled) no-repeat var(--line);
+}
+
+.passwords > li {
+  padding: 1.25rem 0;
+}
+
+.passwords > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.password-line {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.password,
+.spelled-out mark {
+  font-family: "Atkinson Hyperlegible Mono", ui-monospace, Consolas, Menlo, monospace;
+  font-variant-ligatures: none;
+}
+
+.password {
+  min-width: 0;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
+  overflow-wrap: anywhere;
+}
+
+mark {
+  background: none;
+  color: var(--accent);
+}
+
+.password mark {
+  text-decoration: underline 2px;
+  text-underline-offset: 0.25em;
+  text-decoration-skip-ink: none;
+}
+
+.spelled-out {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin-top: 0.375rem;
+  color: var(--muted);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (max-width: 30rem) {
+  .types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+}
