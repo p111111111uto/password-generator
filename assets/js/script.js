@@ -40,7 +40,8 @@ function showPassword(password) {
     }
   }
 
-  for (const char of new Set(password)) {
+  // One entry per highlighted character, repeats included, so the two can be read side by side.
+  for (const char of password) {
     if (!(char in SPELLED_OUT)) continue;
     const item = document.createElement("li");
     const mark = document.createElement("mark");
