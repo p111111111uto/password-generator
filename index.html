@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
@@ -7,10 +7,74 @@
     <meta name="description" content="A simple password generator that runs entirely in your browser." />
     <title>Password Generator</title>
     <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>This password generator needs JavaScript.</noscript>
-    <script type="module" src="/src/main.jsx"></script>
+    <main>
+      <h1>Password Generator</h1>
+
+      <form id="options" autocomplete="off">
+        <fieldset class="styles">
+          <legend class="visually-hidden">Password style</legend>
+          <label><input type="radio" name="style" value="random" checked />Random</label>
+          <label><input type="radio" name="style" value="readable" />Easy to read</label>
+        </fieldset>
+
+        <div class="size" id="length-row">
+          <label for="length">Length</label>
+          <output id="length-value" for="length"></output>
+          <input type="range" id="length" name="length" min="4" max="64" value="16" />
+        </div>
+
+        <div class="size" id="words-row" hidden>
+          <label for="words">Length</label>
+          <output id="words-value" for="words"></output>
+          <input type="range" id="words" name="words" min="2" max="10" value="5" />
+        </div>
+
+        <fieldset class="types">
+          <legend class="visually-hidden">Characters to include</legend>
+          <label><input type="checkbox" name="uppercase" checked />Uppercase</label>
+          <label><input type="checkbox" name="lowercase" checked />Lowercase</label>
+          <label><input type="checkbox" name="numbers" checked />Numbers</label>
+          <label><input type="checkbox" name="symbols" checked />Symbols</label>
+        </fieldset>
+
+        <div class="extras">
+          <label title="Leaves out 1 l I | 0 O and ` ' &quot; , . ; :">
+            <input type="checkbox" name="avoidLookalikes" checked />Avoid look-alikes
+          </label>
+          <label>How many <input type="number" name="count" min="1" max="50" value="1" /></label>
+        </div>
+
+        <button type="submit" class="primary">Regenerate</button>
+      </form>
+
+      <p id="error" role="alert"></p>
+
+      <section id="results" aria-label="Generated passwords">
+        <p class="strength" id="strength">
+          <span class="meter" aria-hidden="true"></span>
+          <span id="strength-label"></span>
+        </p>
+        <ul class="passwords" id="passwords"></ul>
+      </section>
+
+      <p id="status" class="visually-hidden" role="status"></p>
+    </main>
+
+    <template id="password-row">
+      <li>
+        <div class="password-line">
+          <span class="password" translate="no"></span>
+          <button type="button" class="copy">Copy</button>
+        </div>
+        <ul class="spelled-out" aria-label="Easily mistaken characters"></ul>
+      </li>
+    </template>
+
+    <script src="./assets/js/wordlist.js"></script>
+    <script src="./assets/js/generator.js"></script>
+    <script src="./assets/js/script.js"></script>
   </body>
 </html>
