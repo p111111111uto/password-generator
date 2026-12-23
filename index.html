@@ -2,56 +2,85 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
     <title>Password Generator</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./assets/css/style.css" />
   </head>
   <body>
+    <main>
+      <h1>Password Generator</h1>
 
-    <div class="container">
+      <form id="options" autocomplete="off">
+        <fieldset class="choices">
+          <legend>Style</legend>
+          <label><input type="radio" name="style" value="random" checked /> Random</label>
+          <label><input type="radio" name="style" value="readable" /> Easy to read</label>
+        </fieldset>
 
-      <div class="wrapper">
-
-        <h1>Password Generator</h1>
-
-        
-        <div class="generated-pass">
-          <input type="text" readonly placeholder="Generated Password"/>
-          <button id="copy"><i class="bi bi-copy"></i></button>
+        <div class="row" id="length-row">
+          <label for="length">Length</label>
+          <input type="range" id="length" name="length" min="4" max="64" value="16" />
+          <output id="length-value" for="length"></output>
         </div>
 
-          <label class="attr">
-            <span>Length: </span>
-            <input type="number" id="length" value="12" />
-          </label>
-    
-          <label class="attr">
-            <span>Uppercase letters: </span>
-            <input type="checkbox" id="uppercase" checked />
-          </label>
-    
-          <label class="attr">
-            <span>Lowercase letters: </span>
-            <input type="checkbox" id="lowercase" checked />
-          </label>
-    
-          <label class="attr">
-            <span>Symbols: </span>
-            <input type="checkbox" id="symbols" checked />
-          </label>
-    
-          <label class="attr">
-            <span>Numbers: </span>
-            <input type="checkbox" id="numbers" checked />
-          </label>
-    
-          <button type="submit" id="generate">Generate Password</button>
-      </div>
+        <div class="row" id="words-row" hidden>
+          <label for="words">Length</label>
+          <input type="range" id="words" name="words" min="2" max="10" value="5" />
+          <output id="words-value" for="words"></output>
+        </div>
 
-    </div>
+        <fieldset class="choices">
+          <legend>Include</legend>
+          <label><input type="checkbox" name="uppercase" checked /> Uppercase</label>
+          <label><input type="checkbox" name="lowercase" checked /> Lowercase</label>
+          <label><input type="checkbox" name="numbers" checked /> Numbers</label>
+          <label><input type="checkbox" name="symbols" checked /> Symbols</label>
+        </fieldset>
 
+        <fieldset class="choices">
+          <legend>Look-alikes</legend>
+          <label>
+            <input type="checkbox" name="avoidLookalikes" checked />
+            <span>Leave out <code>1 l I | 0 O</code> and <code>` ' " , . ; :</code></span>
+          </label>
+        </fieldset>
+
+        <div class="row">
+          <label for="count">How many</label>
+          <input type="number" id="count" name="count" min="1" max="50" value="1" inputmode="numeric" />
+        </div>
+
+        <button type="submit" class="primary">Regenerate</button>
+      </form>
+
+      <p id="error" role="alert"></p>
+
+      <section id="results" aria-label="Generated passwords">
+        <p id="strength">
+          <span class="meter" aria-hidden="true"><i></i><i></i><i></i></span>
+          <strong id="strength-label"></strong>
+          <span id="strength-bits"></span>
+        </p>
+        <ul id="passwords"></ul>
+      </section>
+
+      <p id="status" class="visually-hidden" role="status"></p>
+    </main>
+
+    <template id="password-row">
+      <li>
+        <div class="password-line">
+          <span class="password" translate="no"></span>
+          <button type="button" class="copy">Copy</button>
+        </div>
+        <ul class="key" aria-label="Easily mistaken characters"></ul>
+      </li>
+    </template>
+
+    <script src="./assets/js/wordlist.js"></script>
+    <script src="./assets/js/generator.js"></script>
     <script src="./assets/js/script.js"></script>
   </body>
 </html>

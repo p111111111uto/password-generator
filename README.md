@@ -1,17 +1,44 @@
-# Random Password Generator
+# Password Generator
 
-## Description
-This website is a random, strong password generator for when you need a strong password for an account.
-Multiple people have tons of accounts, and a large portion of those people have the same password for multiple accounts. This makes these individuals an easy target for potentially getting their account hacked, especially if they have a generic password that can easily be guessed. So how can these people prevent this from happening? This website is the answer. Random, strong passwords are a great way to prevent yourself from getting your account hacked.
+A simple password generator that runs entirely in your browser. Passwords are never sent or saved anywhere.
 
-## Usage
-This website was created using HTML, CSS, and JavaScript. How it works is that once the user clicks the 
-"Generate Password" button, a random password using a combination of letters (uppercase and lowercase), numbers, and symbols in random order with a 12 character length. To make this work, you first have to determine what makes a strong password, *strong*. This includes letters both uppercase and lowercase, numbers ranging from 0-9, and the following symbols: 
-``!#$%&'()*+,-./:;<=>?@[\]^_`{|}~``
-Then to create a random password using those characters, I found the most efficient way to do it was to combine all characters into one variable then iterating through variable creating a random sequence of characters using Math.random. Which then displays to user what password was generated so they can copy and use it as they please.
+**[Try it here](https://p111111111uto.github.io/password-generator/)**, or download the project and open `index.html`. There is nothing to install.
 
-## Images 
-![Screenshot of the website with a randomly generated password, showcasing its function.](./assets/images/SC.png)
+![The password generator showing three easy-to-read passwords](./assets/images/screenshot.png)
 
-## Link
-If you would like to visit the website and try it out yourself, [visit this link here](https://maxmruiz.github.io/password-generator/).
+## Features
+
+- **Two styles:** random (`dL_-yPSR-)wZDL4E`) or easy to read (`Tricky8-Ensnare2-Tabby7-Bath2-Duration3`)
+- **Length:** 4 to 64 characters, or 2 to 10 words
+- **Character types:** uppercase, lowercase, numbers and symbols
+- **How many:** 1 to 50 at a time
+- **No look-alikes:** leaves out ``1 l I | 0 O`` and ``` ` ' " , . ; : ``` unless you turn that off
+- **Legible display:** easily mistaken characters are highlighted and spelled out, such as `5 = five`, `S = capital s`
+- **Strength rating**, copy and regenerate
+
+In the easy-to-read style, "numbers" adds a digit to each word and "symbols" puts a hyphen between words.
+
+## How strength is rated
+
+The rating measures how many different passwords your settings could produce, in bits. Each extra bit doubles the number of guesses needed.
+
+| Rating | Bits | Random, all types | Easy to read, all types |
+| --- | --- | --- | --- |
+| Weak | under 50 | up to 8 characters | up to 3 words |
+| Average | 50 to 69 | 9 to 11 characters | 4 words |
+| Strong | 70 or more | 12 or more characters | 5 or more words |
+
+The table assumes look-alikes are left out, which is the default. The cut-offs are this project's own choice; there is no official standard for them. Readable passwords need to be longer because anyone guessing can try whole words from the list.
+
+## Tests
+
+With Node.js installed:
+
+```
+node --test tests/generator.test.js
+```
+
+## Credits
+
+- Passwords are shown in [Atkinson Hyperlegible Mono](https://github.com/googlefonts/atkinson-hyperlegible-next-mono), under the [SIL Open Font License](./assets/fonts/LICENSE.txt). It was chosen over JetBrains Mono and B612 Mono after comparing how much look-alike pairs overlap in each; its slashed zero was the most distinct from a capital O.
+- Words come from the [EFF Large Wordlist](https://www.eff.org/dice) by the Electronic Frontier Foundation, under [CC BY 3.0 US](https://creativecommons.org/licenses/by/3.0/us/), with its four hyphenated entries removed.
